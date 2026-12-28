@@ -3,414 +3,155 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms &amp; Conditions | WeeklyPost (Hello-WeeklyPost)</title>
+  <title>Terms and Conditions - WeeklyPost</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background-color: #0e0e10;
-      color: #e4e4e7;
-      line-height: 1.7;
-      padding: 40px 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #111111;
+      background-color: #ffffff;
+      max-width: 720px;
+      margin: 48px auto;
+      padding: 0 24px;
+      line-height: 1.65;
+      font-size: 15px;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .doc-header {
-      background-color: #18181b;
-      border: 1px solid #27272a;
-      border-top: 5px solid #d97706;
-      border-radius: 12px 12px 0 0;
-      padding: 32px 28px 24px;
-    }
-
-    .doc-meta-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #d97706;
-      margin-bottom: 12px;
+    header {
+      border-bottom: 1px solid #cccccc;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
     }
 
     h1 {
-      font-size: 30px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      font-size: 26px;
+      font-weight: normal;
+      margin: 0 0 6px 0;
     }
 
-    .doc-sub {
+    .meta {
       font-size: 13px;
-      color: #a1a1aa;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      background-color: #141417;
-      border: 1px solid #27272a;
-      border-top: none;
-      padding: 16px 28px;
-      font-size: 12.5px;
-    }
-
-    .meta-item span {
-      display: block;
-      color: #71717a;
-      text-transform: uppercase;
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
-      margin-bottom: 2px;
-    }
-
-    .meta-item strong {
-      color: #f4f4f5;
-      font-weight: 600;
-    }
-
-    .notice-box {
-      background-color: #1f1d18;
-      border: 1px solid #453518;
-      border-left: 4px solid #d97706;
-      padding: 16px 20px;
-      margin: 20px 0;
-      border-radius: 8px;
-      font-size: 14px;
-      color: #f4f4f5;
-    }
-
-    .toc {
-      background-color: #18181b;
-      border: 1px solid #27272a;
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
-    }
-
-    .toc-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #a1a1aa;
-      margin-bottom: 12px;
-    }
-
-    .toc-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 6px 18px;
-      font-size: 13.5px;
-    }
-
-    .card {
-      background-color: #18181b;
-      border: 1px solid #27272a;
-      border-radius: 12px;
-      padding: 32px 28px;
-      margin-bottom: 20px;
-    }
-
-    .section {
-      padding-bottom: 24px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid #27272a;
-      scroll-margin-top: 24px;
-    }
-
-    .section:last-child {
-      padding-bottom: 0;
-      margin-bottom: 0;
-      border-bottom: none;
-    }
-
-    .clause-num {
-      color: #d97706;
-      font-weight: 800;
-      margin-right: 6px;
-      font-variant-numeric: tabular-nums;
+      color: #555555;
+      margin: 0;
     }
 
     h2 {
-      font-size: 17.5px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 28px 0 8px 0;
     }
 
     p {
-      font-size: 15px;
-      color: #d4d4d8;
-      margin-bottom: 10px;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
+      margin: 0 0 12px 0;
     }
 
     ul {
+      margin: 0 0 12px 0;
       padding-left: 22px;
-      color: #d4d4d8;
-      font-size: 15px;
-      margin-bottom: 10px;
     }
 
     li {
-      margin-bottom: 6px;
-    }
-
-    strong {
-      color: #ffffff;
-    }
-
-    .contact-box {
-      background-color: #141417;
-      border: 1px solid #27272a;
-      border-left: 4px solid #d97706;
-      border-radius: 8px;
-      padding: 16px 20px;
-      font-size: 14.5px;
-      color: #e4e4e7;
-    }
-
-    .acceptance-box {
-      background-color: #141417;
-      border: 1px solid #27272a;
-      border-radius: 12px;
-      padding: 24px 28px;
-      margin-bottom: 20px;
-      font-size: 14px;
-      color: #a1a1aa;
-    }
-
-    .acceptance-box strong {
-      color: #f4f4f5;
+      margin-bottom: 4px;
     }
 
     a {
-      color: #f59e0b;
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
+      color: #111111;
     }
 
     footer {
-      text-align: center;
-      font-size: 12.5px;
-      color: #71717a;
-      line-height: 1.7;
-      padding-top: 4px;
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-        color: #111111;
-        padding: 0;
-      }
-      .doc-header, .meta-grid, .toc, .card, .acceptance-box, .contact-box, .notice-box {
-        background: #ffffff;
-        color: #111111;
-        border-color: #d4d4d8;
-      }
-      h1, h2, strong, .meta-item strong {
-        color: #111111;
-      }
-      a {
-        color: #92400e;
-      }
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid #cccccc;
+      font-size: 13px;
+      color: #555555;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="doc-header">
-      <div class="doc-meta-top">
-        <span>WeeklyPost &bull; Hello-WeeklyPost</span>
-        <span>Official Service Terms</span>
-      </div>
-      <h1>Terms &amp; Conditions of Supply</h1>
-      <p class="doc-sub">Standard commercial terms governing social media content subscription packs supplied by WeeklyPost.</p>
-    </header>
+  <header>
+    <h1>Terms and Conditions</h1>
+    <p class="meta">WeeklyPost (Hello-WeeklyPost) &middot; Effective 28 December 2026 &middot; England and Wales</p>
+  </header>
 
-    <div class="meta-grid">
-      <div class="meta-item">
-        <span>Document Ref</span>
-        <strong>WP-TCS-2026.1</strong>
-      </div>
-      <div class="meta-item">
-        <span>Effective Date</span>
-        <strong>28 December 2026</strong>
-      </div>
-      <div class="meta-item">
-        <span>Jurisdiction</span>
-        <strong>England &amp; Wales (UK)</strong>
-      </div>
-      <div class="meta-item">
-        <span>Official Contact</span>
-        <strong>hello.weeklypost@gmail.com</strong>
-      </div>
-    </div>
+  <p><strong>Notice:</strong> WeeklyPost (operating as Hello-WeeklyPost / Hello.WeeklyPost, contactable at <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a>) is an independent social media content service based in Cradley Heath, West Midlands. It is not affiliated with, endorsed by, or connected to any other company, agency, or publication using the name &ldquo;WeeklyPost&rdquo; or any similar name.</p>
 
-    <div class="notice-box">
-      <strong>Identity &amp; Non-Affiliation Notice:</strong> <strong>WeeklyPost</strong> (operating as <em>Hello-WeeklyPost</em> / <em>Hello.WeeklyPost</em>, contactable exclusively via <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a>) is an independent UK social media content service based in Cradley Heath, West Midlands. It is <strong>not affiliated with, endorsed by, or connected to</strong> any other business, agency, publication, or website using the name &ldquo;WeeklyPost&rdquo; or any similar mark.
-    </div>
+  <h2>1. Scope and Services</h2>
+  <p>These terms govern the supply of weekly social media content packs by WeeklyPost to the purchasing business (&ldquo;the Client&rdquo;). By commissioning a pack, paying an invoice, or accepting delivery, the Client agrees to these terms.</p>
+  <p>Each standard weekly pack includes:</p>
+  <ul>
+    <li>Three (3) branded promotional graphics in PNG format;</li>
+    <li>Three (3) accompanying captions with relevant hashtags; and</li>
+    <li>Delivery via email to the Client&rsquo;s nominated email address.</li>
+  </ul>
+  <p>Official communications and invoices will only come from <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a> unless otherwise confirmed in writing. WeeklyPost accepts no responsibility for products, services, websites, or disputes connected with any unrelated business using a similar name.</p>
 
-    <nav class="toc" aria-label="Contents">
-      <div class="toc-title">Schedule of Clauses</div>
-      <ul class="toc-list">
-        <li><a href="#s1">1. Scope &amp; Independent Status</a></li>
-        <li><a href="#s2">2. Minimum Term &amp; Cancellation</a></li>
-        <li><a href="#s3">3. Fees, Payment &amp; Refunds</a></li>
-        <li><a href="#s4">4. Paid-Only Licence &amp; IP</a></li>
-        <li><a href="#s5">5. Portfolio &amp; Showcase</a></li>
-        <li><a href="#s6">6. Unauthorised or Unlawful Use</a></li>
-        <li><a href="#s7">7. AI Usage &amp; UK Legislation</a></li>
-        <li><a href="#s8">8. Client-Supplied Materials</a></li>
-        <li><a href="#s9">9. Revisions &amp; Compliance</a></li>
-        <li><a href="#s10">10. Platforms &amp; Availability</a></li>
-        <li><a href="#s11">11. Disclaimers &amp; Liability Cap</a></li>
-        <li><a href="#s12">12. Data Protection (UK GDPR)</a></li>
-        <li><a href="#s13">13. Amendments</a></li>
-        <li><a href="#s14">14. Governing Law &amp; Venue</a></li>
-        <li><a href="#s15">15. Notices &amp; Contact</a></li>
-      </ul>
-    </nav>
+  <h2>2. Minimum Term and Cancellation</h2>
+  <p>The minimum contract term is one (1) full week (7 consecutive calendar days) from the agreed start date or date of first payment. Weekends, UK bank holidays, and all national or international public holidays are included in and count toward this 7-day period.</p>
+  <p>After the initial 7-day term, supply continues week-to-week unless cancelled. The Client may pause or cancel at any time by emailing <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a> before the next weekly billing cycle begins. Cancellations made after payment has been processed take effect at the end of that paid 7-day period, with no partial refunds for unused days.</p>
 
-    <main class="card">
-      <section class="section" id="s1">
-        <h2><span class="clause-num">1.</span>Scope &amp; Independent Status</h2>
-        <p>These Terms &amp; Conditions (&ldquo;Terms&rdquo;) govern the provision of weekly social media content packs by <strong>WeeklyPost</strong> (trading as <em>Hello-WeeklyPost</em> / <em>Hello.WeeklyPost</em>, &ldquo;Supplier&rdquo;) to the contracting business (&ldquo;Client&rdquo;). Commissioning a pack, settling an invoice, or accepting delivery constitutes acceptance of these Terms.</p>
-        <p><strong>Non-Affiliation:</strong> Supplier operates independently and accepts no responsibility for any third-party entity, domain, publication, or dispute associated with another party using a similar name. Official notices and invoices originate only from <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a> unless confirmed otherwise in writing.</p>
-        <p>Each standard weekly pack comprises:</p>
-        <ul>
-          <li>Three (3) branded promotional graphics in PNG format;</li>
-          <li>Three (3) accompanying captions with relevant hashtags; and</li>
-          <li>Electronic delivery to Client&rsquo;s nominated email address.</li>
-        </ul>
-      </section>
+  <h2>3. Pricing, Payment and Refunds</h2>
+  <p>The standard fee is &pound;25.00 per week, unless a different rate or promotional trial is agreed in writing beforehand.</p>
+  <ul>
+    <li>Fees are payable in full and in advance via bank transfer or another agreed method before the weekly pack is released for commercial use.</li>
+    <li>WeeklyPost may pause or withhold delivery if payment is overdue or has not cleared.</li>
+    <li>Once a weekly pack has been emailed out and approved or used, fees for that week are non-refundable.</li>
+    <li>Price changes will be notified at least 7 days in advance in writing.</li>
+  </ul>
 
-      <section class="section" id="s2">
-        <h2><span class="clause-num">2.</span>Minimum Term &amp; Cancellation</h2>
-        <p>The <strong>minimum contract period is one (1) full week (seven [7] consecutive calendar days)</strong> commencing on the agreed start date or date of cleared initial payment. Saturdays, Sundays, UK bank holidays, and all national or international public holidays are included within and count toward this 7-day minimum term.</p>
-        <p>Following expiry of the initial 7-day term, supply continues on a rolling weekly basis unless terminated. Client may pause or cancel by emailing <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a> prior to the next weekly billing cycle. Cancellation after payment has been processed takes effect at the conclusion of that paid 7-day period, with no pro-rata refunds for unused days.</p>
-      </section>
+  <h2>4. Licence and Paid-Only Use</h2>
+  <p>No content may be published, shared, edited, distributed, or used commercially unless and until full payment for that pack has cleared.</p>
+  <p>Once paid in full, WeeklyPost grants the Client a non-exclusive, royalty-free licence to publish the delivered graphics and captions on the Client&rsquo;s own business social media accounts and marketing channels. Free sample packs, drafts, watermarks, and preview images are for evaluation only and remain the property of WeeklyPost.</p>
 
-      <section class="section" id="s3">
-        <h2><span class="clause-num">3.</span>Fees, Payment &amp; Refunds</h2>
-        <p>The standard subscription fee is <strong>&pound;25.00 GBP per week</strong>, save where a written promotional rate or trial is expressly agreed in advance.</p>
-        <ul>
-          <li>Fees are payable in full and <strong>in advance</strong> via bank transfer or other agreed settlement method prior to release for commercial publication.</li>
-          <li>Supplier may suspend or withhold delivery where funds are overdue or uncleared.</li>
-          <li><strong>No Refunds on Delivered Work:</strong> Once a weekly pack has been dispatched and approved or published, fees for that week are non-refundable.</li>
-          <li>Price revisions require at least seven (7) days&rsquo; prior written notice.</li>
-        </ul>
-      </section>
+  <h2>5. Portfolio Use</h2>
+  <p>WeeklyPost may show completed work created for the Client in its portfolio, social media, or sample pitches. If the Client prefers not to be featured, they can email <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a> and those assets will be excluded.</p>
 
-      <section class="section" id="s4">
-        <h2><span class="clause-num">4.</span>Paid-Only Licence &amp; IP</h2>
-        <p><strong>No asset may be published, distributed, modified, or exploited commercially unless and until full payment for the relevant pack has cleared.</strong></p>
-        <p>Upon cleared payment in full, Supplier grants Client a non-exclusive, royalty-free, worldwide licence to publish the delivered graphics and captions on Client&rsquo;s own business channels. Unpaid samples, drafts, watermarked previews, and underlying templates remain the sole intellectual property of Supplier.</p>
-      </section>
+  <h2>6. Unauthorised or Incorrect Use</h2>
+  <p>If the Client publishes, screenshots, alters, resells, or uses any unpaid sample, draft, or WeeklyPost asset without permission, or uses delivered content in a misleading, defamatory, or unlawful manner, WeeklyPost may:</p>
+  <ul>
+    <li>Require immediate removal and cessation of use;</li>
+    <li>Invoice the full standard weekly fee (&pound;25.00 per pack used) plus reasonable administrative costs incurred in recovering payment;</li>
+    <li>Terminate the agreement immediately without refund; and</li>
+    <li>Pursue remedies under UK law, including the Copyright, Designs and Patents Act 1988.</li>
+  </ul>
 
-      <section class="section" id="s5">
-        <h2><span class="clause-num">5.</span>Portfolio &amp; Showcase</h2>
-        <p>Supplier may display completed packs created for Client within portfolio materials, promotional showcases, or sample pitches, unless Client requests exclusion in writing via <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a>.</p>
-      </section>
+  <h2>7. Artificial Intelligence (AI) Usage</h2>
+  <p>WeeklyPost uses automated workflows and generative AI tools to assist in drafting copy, hashtags, layouts, and visual assets, alongside human review where practicable.</p>
+  <ul>
+    <li>AI-assisted outputs can occasionally contain errors; the Client must check every graphic, caption, price, offer, and allergen or regulatory detail before posting.</li>
+    <li>Because UK law regarding AI-generated content is still developing, WeeklyPost cannot guarantee exclusive statutory copyright protection for purely AI-generated elements. The Client&rsquo;s licence covers the finished graphics and captions delivered.</li>
+    <li>The Client must not submit unlawful, infringing, confidential third-party data, or personal data without a lawful basis under UK GDPR.</li>
+    <li>WeeklyPost operates in line with applicable UK law, including the Data Protection Act 2018 (UK GDPR) and advertising standards (ASA/CAP Code).</li>
+  </ul>
 
-      <section class="section" id="s6">
-        <h2><span class="clause-num">6.</span>Unauthorised or Unlawful Use</h2>
-        <p>Where Client publishes, captures, edits, sublicenses, or deploys any unpaid draft, sample, or asset outside these Terms&mdash;or uses deliverables in a misleading, defamatory, or unlawful manner&mdash;Supplier may:</p>
-        <ul>
-          <li>Require immediate takedown and cessation of use;</li>
-          <li>Invoice the full standard weekly charge (<strong>&pound;25.00 per pack utilised</strong>) together with reasonable recovery and administrative costs;</li>
-          <li>Terminate supply immediately without refund; and</li>
-          <li>Exercise statutory and common-law remedies under UK law, including the Copyright, Designs and Patents Act 1988.</li>
-        </ul>
-      </section>
+  <h2>8. Client-Supplied Materials</h2>
+  <p>If the Client sends logos, photos, menu text, or other materials for inclusion in a pack, the Client confirms they own them or have permission to use them commercially. WeeklyPost is not responsible for any copyright or trademark claim arising from materials supplied by the Client.</p>
 
-      <section class="section" id="s7">
-        <h2><span class="clause-num">7.</span>AI Usage &amp; UK Legislation</h2>
-        <p>Supplier utilises automated workflows and <strong>generative artificial intelligence (AI)</strong> to assist with copywriting, layout concepts, and visual assets, subject to review where practicable.</p>
-        <ul>
-          <li><strong>Review Obligation:</strong> AI-assisted outputs may contain inaccuracies; Client must verify all pricing, promotions, allergen disclosures, and claims prior to publication.</li>
-          <li><strong>Copyright Position:</strong> Because UK law governing AI-generated material remains evolving, Supplier does not warrant exclusive statutory copyright over purely AI-generated components; Client&rsquo;s licence covers the compiled deliverables supplied.</li>
-          <li><strong>Input Restrictions:</strong> Client shall not supply unlawful, infringing, or unauthorised personal data under UK GDPR.</li>
-          <li><strong>Regulatory Alignment:</strong> Operations are structured to align with the UK GDPR / Data Protection Act 2018, ASA/CAP advertising standards, and applicable UK statutory requirements.</li>
-        </ul>
-      </section>
+  <h2>9. Revisions and Responsibility</h2>
+  <p>Each paid weekly pack includes one (1) minor revision per post (such as fixing a typo, price, or offer detail) if requested by email within 48 hours of delivery. Larger redesigns may incur an additional fee.</p>
+  <p>The Client remains responsible for ensuring all published claims, prices, food hygiene or allergen details, and offers comply with UK advertising and trading laws.</p>
 
-      <section class="section" id="s8">
-        <h2><span class="clause-num">8.</span>Client-Supplied Materials</h2>
-        <p>Client warrants that all logos, photographs, menus, and copy supplied to Supplier are owned by Client or licensed for commercial use, and indemnifies Supplier against third-party IP claims arising from those materials.</p>
-      </section>
+  <h2>10. Third-Party Platforms and Availability</h2>
+  <p>WeeklyPost is not responsible for algorithm changes, image cropping, outages, reach fluctuations, account restrictions, or policy updates on third-party platforms such as Instagram, Facebook, or TikTok. Brief outages in email, hosting, or automated tools outside WeeklyPost&rsquo;s control will not be a breach of these terms where delivery resumes as soon as practicable.</p>
 
-      <section class="section" id="s9">
-        <h2><span class="clause-num">9.</span>Revisions &amp; Compliance</h2>
-        <p>Each paid pack includes <strong>one (1) minor revision per post</strong> (typographical, pricing, or offer corrections) requested by email within 48 hours of delivery. Material redesigns may incur additional charges.</p>
-        <p>Client retains sole statutory responsibility for accuracy, trading standards, food hygiene/allergen compliance, and ASA/CAP Code adherence in published posts.</p>
-      </section>
+  <h2>11. No Guaranteed Results and Liability Cap</h2>
+  <p>WeeklyPost does not guarantee specific sales, revenue, footfall, followers, or engagement.</p>
+  <p>If something goes wrong with the service, the most WeeklyPost will ever owe the Client is the amount paid for that single week (&pound;25.00). Nothing in these terms limits liability for fraud, death or personal injury caused by negligence, or any liability that cannot lawfully be excluded under UK law.</p>
 
-      <section class="section" id="s10">
-        <h2><span class="clause-num">10.</span>Platforms &amp; Availability</h2>
-        <p>Supplier is not liable for algorithm shifts, cropping, suspension, takedowns, or policy changes on third-party platforms (including Instagram, Facebook, or TikTok). Brief outages across hosting, email, or automated tooling outside Supplier&rsquo;s reasonable control do not constitute breach where delivery resumes promptly.</p>
-      </section>
+  <h2>12. Data Protection (UK GDPR)</h2>
+  <p>WeeklyPost only keeps the basic business contact details needed for delivery, billing, and communication, in accordance with UK GDPR and the Data Protection Act 2018. Details are never sold to third parties. The Client can request access to or deletion of their contact records at any time by emailing <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a>.</p>
 
-      <section class="section" id="s11">
-        <h2><span class="clause-num">11.</span>Disclaimers &amp; Liability Cap</h2>
-        <p>Deliverables are provided for convenience and consistency without guarantee of sales, revenue, footfall, reach, or follower growth.</p>
-        <p>To the maximum extent permitted by law, Supplier&rsquo;s aggregate liability in any claim shall not exceed the fees paid by Client for the single (7-day) week immediately preceding the claim. Nothing limits liability for fraud, death or personal injury caused by negligence, or any liability that cannot lawfully be excluded under UK law.</p>
-      </section>
+  <h2>13. Changes to These Terms</h2>
+  <p>WeeklyPost may update these terms from time to time by publishing the revised version on this page with an updated effective date. Continued use of the service after an update means the Client accepts the revised terms.</p>
 
-      <section class="section" id="s12">
-        <h2><span class="clause-num">12.</span>Data Protection (UK GDPR)</h2>
-        <p>Supplier processes business contact records solely for service delivery, billing, and correspondence in accordance with UK GDPR and the Data Protection Act 2018, without selling data to third parties. Access or erasure requests may be sent to <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a>.</p>
-      </section>
+  <h2>14. Governing Law</h2>
+  <p>These terms and any dispute arising from them are governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.</p>
 
-      <section class="section" id="s13">
-        <h2><span class="clause-num">13.</span>Amendments</h2>
-        <p>Supplier may amend these Terms by publishing a revised version on this page with an updated effective date. Continued commissioning or use after publication constitutes acceptance.</p>
-      </section>
+  <h2>15. Contact</h2>
+  <p>For cancellations, revisions, billing queries, or data requests:<br />
+  WeeklyPost (Hello-WeeklyPost), Cradley Heath, West Midlands, UK<br />
+  Email: <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a></p>
 
-      <section class="section" id="s14">
-        <h2><span class="clause-num">14.</span>Governing Law &amp; Venue</h2>
-        <p>These Terms and any non-contractual obligations arising out of them are governed by the <strong>laws of England and Wales</strong>, with exclusive jurisdiction vested in the courts of England and Wales.</p>
-      </section>
-
-      <section class="section" id="s15">
-        <h2><span class="clause-num">15.</span>Notices &amp; Contact</h2>
-        <div class="contact-box">
-          <strong>WeeklyPost (Hello-WeeklyPost)</strong> &bull; Cradley Heath, West Midlands, United Kingdom<br />
-          Email: <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a>
-        </div>
-      </section>
-    </main>
-
-    <div class="acceptance-box">
-      <strong>Acceptance Record:</strong> Payment of an invoice, confirmation of a weekly booking, or publication of a delivered pack acts as electronic acceptance of Document Ref <strong>WP-TCS-2026.1</strong>.
-    </div>
-
-    <footer>
-      &copy; 2026 WeeklyPost (Hello-WeeklyPost). All rights reserved. &bull; Governed by the laws of England and Wales.
-    </footer>
-  </div>
+  <footer>
+    &copy; 2026 WeeklyPost (Hello-WeeklyPost). Payment of an invoice or publication of a delivered pack constitutes acceptance of these terms.
+  </footer>
 </body>
 </html>
