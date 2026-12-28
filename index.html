@@ -250,6 +250,7 @@
       <div class="nav-links">
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
+        <a href="#quote">Request</a>
         <a href="terms.html">Terms</a>
       </div>
     </nav>
@@ -261,7 +262,7 @@
         We create branded promotional graphics and copy-and-paste captions for local food spots and small businesses—so your Instagram and Facebook stay active without you spending hours designing posts.
       </p>
       <div class="btn-row">
-        <a class="btn-primary" href="mailto:hello.weeklypost@gmail.com?subject=WeeklyPost%20Sample%20Enquiry">Request a sample pack</a>
+        <a class="btn-primary" href="#quote">Request a sample pack</a>
         <a class="btn-secondary" href="#pricing">See pricing &rarr;</a>
       </div>
     </section>
@@ -306,6 +307,33 @@
       </p>
     </section>
 
+    <section class="card" id="quote">
+      <h2>Request a sample or quote</h2>
+      <p style="font-size:14.5px;color:#52525b;margin-bottom:18px;">
+        Send us your business details and we'll email you a ticket number straight away.
+      </p>
+      <form id="ticket-form" style="display:grid;gap:12px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+          <input type="text" id="business" placeholder="Business name (e.g. Cherrywood Smokehouse)" required
+            style="padding:10px 12px;border:1px solid #d4d4d8;border-radius:5px;font-size:14px;font-family:inherit;" />
+          <input type="email" id="email" placeholder="Your email address" required
+            style="padding:10px 12px;border:1px solid #d4d4d8;border-radius:5px;font-size:14px;font-family:inherit;" />
+        </div>
+        <select id="requestType"
+          style="padding:10px 12px;border:1px solid #d4d4d8;border-radius:5px;font-size:14px;font-family:inherit;background:#ffffff;">
+          <option value="Sample Pack Request">Free 3-post sample pack</option>
+          <option value="Quote Request">Weekly £25/week plan enquiry</option>
+          <option value="Custom Order">Custom quote / one-off posts</option>
+        </select>
+        <textarea id="details" rows="3" placeholder="Tell us a bit about your menu, offers, or Instagram handle..."
+          style="padding:10px 12px;border:1px solid #d4d4d8;border-radius:5px;font-size:14px;font-family:inherit;resize:vertical;"></textarea>
+        <button type="submit" id="submit-btn" class="btn-primary" style="border:none;cursor:pointer;width:fit-content;">
+          Submit ticket
+        </button>
+        <div id="form-status" style="font-size:13.5px;font-weight:600;color:#166534;display:none;"></div>
+      </form>
+    </section>
+
     <footer>
       <span>&copy; 2026 WeeklyPost (Hello-WeeklyPost)</span>
       <span>
@@ -315,5 +343,48 @@
       </span>
     </footer>
   </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwE4KZqZbk7kTBCpNBIS34widSHg2uSHg2xq6kBaPdf00O3O4szaEA_1DbjdZbCjFfv9w/exec';
+    const form = document.getElementById('ticket-form');
+    const statusEl = document.getElementById('form-status');
+    const btn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      statusEl.style.display = 'none';
+
+      const payload = {
+        business: document.getElementById('business').value,
+        email: document.getElementById('email').value,
+        requestType: document.getElementById('requestType').value,
+        details: document.getElementById('details').value
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          statusEl.style.color = '#166534';
+          statusEl.textContent = `Ticket ${data.ticketId} created! Check your email for confirmation.`;
+          form.reset();
+        } else {
+          throw new Error(data.message);
+        }
+      } catch (err) {
+        statusEl.style.color = '#b91c1c';
+        statusEl.textContent = 'Something went wrong—email hello.weeklypost@gmail.com directly.';
+      } finally {
+        statusEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Submit ticket';
+      }
+    });
+  </script>
 </body>
 </html>
