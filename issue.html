@@ -175,6 +175,9 @@
           statusEl.style.color = '#166534';
           statusEl.textContent = `Flagged as HIGH PRIORITY under ticket ${data.ticketId}. Check your email for confirmation.`;
           form.reset();
+        } else if (data.status === 'declined') {
+          statusEl.style.color = '#b45309';
+          statusEl.textContent = `We can't help with this: ${data.message}`;
         } else {
           throw new Error(data.message);
         }
