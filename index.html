@@ -206,6 +206,37 @@
       font-weight: 700;
     }
 
+    .addon-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background-color: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 5px;
+      font-size: 13.5px;
+      color: #3f3f46;
+    }
+
+    .priority-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background-color: #fefce8;
+      border: 1px solid #fef08a;
+      border-left: 3px solid #b45309;
+      border-radius: 0 5px 5px 0;
+      font-size: 13.5px;
+      color: #3f3f46;
+    }
+
+    .priority-box a {
+      color: #92400e;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .priority-box a:hover {
+      text-decoration: underline;
+    }
+
     .notice-inline {
       font-size: 12.5px;
       color: #71717a;
@@ -251,6 +282,7 @@
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
         <a href="#quote">Request</a>
+        <a href="issue.html">Priority issue</a>
         <a href="terms.html">Terms</a>
       </div>
     </nav>
@@ -302,6 +334,9 @@
           <li>Delivered straight via email</li>
         </ul>
       </div>
+      <div class="addon-note">
+        <strong>Optional Local Food Photography:</strong> Want fresh, authentic shots of your menu to use in your posts? We also offer local in-person food photography around Cradley Heath and the West Midlands—select that option in the request form below.
+      </div>
       <p class="notice-inline">
         WeeklyPost (Hello-WeeklyPost) is an independent service based in Cradley Heath, West Midlands, and is not affiliated with any other business using a similar name. Full terms apply — see our <a href="terms.html">Terms &amp; Conditions</a>.
       </p>
@@ -310,11 +345,11 @@
     <section class="card" id="quote">
       <h2>Request a sample or quote</h2>
       <p style="font-size:14.5px;color:#52525b;margin-bottom:18px;">
-        Send us your business details and we'll email you a ticket number straight away.
+        Send us your business details and we'll log it under a ticket number (and reuse your existing ID if you've contacted us before).
       </p>
       <form id="ticket-form" style="display:grid;gap:12px;">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
-          <input type="text" id="business" placeholder="Business name (e.g. Joe's Chippy)" required
+          <input type="text" id="business" placeholder="Business name (e.g. Cherrywood Smokehouse)" required
             style="padding:10px 12px;border:1px solid #d4d4d8;border-radius:5px;font-size:14px;font-family:inherit;" />
           <input type="email" id="email" placeholder="Your email address" required
             style="padding:10px 12px;border:1px solid #d4d4d8;border-radius:5px;font-size:14px;font-family:inherit;" />
@@ -323,6 +358,7 @@
           style="padding:10px 12px;border:1px solid #d4d4d8;border-radius:5px;font-size:14px;font-family:inherit;background:#ffffff;">
           <option value="Sample Pack Request">Free 3-post sample pack</option>
           <option value="Quote Request">Weekly £25/week plan enquiry</option>
+          <option value="Food Photography + Content">Local food photography + weekly posts</option>
           <option value="Custom Order">Custom quote / one-off posts</option>
         </select>
         <textarea id="details" rows="3" placeholder="Tell us a bit about your menu, offers, or Instagram handle..."
@@ -332,6 +368,11 @@
         </button>
         <div id="form-status" style="font-size:13.5px;font-weight:600;color:#166534;display:none;"></div>
       </form>
+
+      <div class="priority-box">
+        <strong>Urgent issue with a delivered pack, billing, or schedule?</strong> Do not use the standard form above—submit it through our dedicated high-priority form so it is flagged as <strong>HIGH PRIORITY</strong> in our tracker:
+        <a href="issue.html">Open the priority issue form &rarr;</a>
+      </div>
     </section>
 
     <footer>
@@ -339,13 +380,15 @@
       <span>
         <a href="mailto:hello.weeklypost@gmail.com">hello.weeklypost@gmail.com</a>
         &nbsp;&middot;&nbsp;
+        <a href="issue.html">Priority Issue</a>
+        &nbsp;&middot;&nbsp;
         <a href="terms.html">Terms &amp; Conditions</a>
       </span>
     </footer>
   </div>
 
   <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzaD-2ZOEWacuFaQ8swXCVfGyvsbf2dpmTxtzdWrG8UsH1RMGLN-pSD-NDVaF0_DZ9hwA/exec';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyezmgFVMhPtSpsFfkY3gT4gWs-zbQOby8NTsithBATMSw-UDm9t0KTx_A1SOmd6axluQ/exec';
     const form = document.getElementById('ticket-form');
     const statusEl = document.getElementById('form-status');
     const btn = document.getElementById('submit-btn');
@@ -371,7 +414,7 @@
         const data = await res.json();
         if (data.status === 'ok') {
           statusEl.style.color = '#166534';
-          statusEl.textContent = `Ticket ${data.ticketId} created! Check your email for confirmation.`;
+          statusEl.textContent = `Ticket ${data.ticketId} logged! Check your email for confirmation.`;
           form.reset();
         } else {
           throw new Error(data.message);
