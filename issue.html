@@ -84,11 +84,7 @@
       width: fit-content;
     }
     button:hover { background-color: #92400e; }
-    #form-status {
-      font-size: 13.5px;
-      font-weight: 600;
-      display: none;
-    }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
     footer {
       margin-top: 24px;
       font-size: 13px;
@@ -113,14 +109,28 @@
         Use this form only for urgent issues with a delivered pack, errors in promotional content, billing queries, or service disruptions. Submissions here are tagged as <strong>HIGH PRIORITY</strong> and handled ahead of standard quote requests.
       </p>
 
-      <form id="issue-form">
+      <form
+        name="zsWebToCase_1695000000087975"
+        id="zsWebToCase_1695000000087975"
+        action="https://desk.zoho.uk/support/WebToCase"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <input type="hidden" name="xnQsjsdp" value="edbsn53be91fcb26884f5a733cca375014fdd" />
+        <input type="hidden" name="xmIwtLD" value="edbsn390048b9a1e558f5a138cf408b0400f36600f58b6c3da907192f4d645727d54d" />
+        <input type="hidden" name="xJdfEaS" value="" />
+        <input type="hidden" name="actionType" value="Q2FzZXM=" />
+        <input type="hidden" id="property(module)" value="Cases" />
+        <input type="hidden" name="returnURL" value="https://helloweeklypost-sudo.github.io/Hello-WeeklyPost/index.html" />
+        <input type="hidden" name="Subject" id="zoho-subject" value="" />
+
         <div>
           <label for="business">Business name</label>
-          <input type="text" id="business" placeholder="e.g. Joe's Chippy" required />
+          <input type="text" id="business" name="Contact Name" maxlength="120" placeholder="e.g. Joe's Chippy" required />
         </div>
         <div>
           <label for="email">Your email address (use the same email as your order)</label>
-          <input type="email" id="email" placeholder="you@business.co.uk" required />
+          <input type="email" id="email" name="Email" maxlength="120" placeholder="you@business.co.uk" required />
         </div>
         <div>
           <label for="requestType">What kind of issue is this?</label>
@@ -133,10 +143,10 @@
         </div>
         <div>
           <label for="details">Describe the issue</label>
-          <textarea id="details" rows="4" placeholder="Include your Ticket ID if you have one, and what needs fixing..." required></textarea>
+          <textarea id="details" name="Description" rows="4" placeholder="Include your Ticket ID if you have one, and what needs fixing..." required></textarea>
         </div>
-        <button type="submit" id="submit-btn">Submit high-priority issue</button>
-        <div id="form-status"></div>
+
+        <button type="submit" id="zsSubmitButton_1695000000087975">Submit high-priority issue</button>
       </form>
     </div>
 
@@ -146,60 +156,15 @@
   </div>
 
   <script>
-    const form = document.getElementById('issue-form');
-    const statusEl = document.getElementById('form-status');
-    const btn = document.getElementById('submit-btn');
+    const form = document.getElementById('zsWebToCase_1695000000087975');
+    const btn = document.getElementById('zsSubmitButton_1695000000087975');
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    form.addEventListener('submit', () => {
+      const business = document.getElementById('business').value.trim();
+      const requestType = document.getElementById('requestType').value;
+      document.getElementById('zoho-subject').value = `[HIGH PRIORITY] ${requestType} - ${business}`;
       btn.disabled = true;
       btn.textContent = 'Submitting...';
-      statusEl.style.display = 'none';
-
-      const business = document.getElementById('business').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const requestType = document.getElementById('requestType').value;
-      const details = document.getElementById('details').value.trim();
-
-      const payload = {
-        access_key: '570b779b-8cca-4fb8-949c-9c0f80f742fb',
-        subject: `[HIGH PRIORITY] ${requestType} - ${business}`,
-        from_name: business,
-        email: email,
-        replyto: email,
-        priority: 'HIGH',
-        request_type: requestType,
-        message: details
-      };
-
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        const data = await res.json();
-
-        if (data.success) {
-          statusEl.style.color = '#166534';
-          statusEl.textContent = 'Priority issue logged! We will reply as soon as possible.';
-          form.reset();
-        } else {
-          throw new Error(data.message || 'Submission failed');
-        }
-      } catch (err) {
-        console.error('Form submit error:', err);
-        statusEl.style.color = '#b91c1c';
-        statusEl.textContent = 'Something went wrong—email hello.weeklypost@gmail.com with PRIORITY in the subject.';
-      } finally {
-        statusEl.style.display = 'block';
-        btn.disabled = false;
-        btn.textContent = 'Submit high-priority issue';
-      }
     });
   </script>
 </body>
