@@ -400,18 +400,29 @@
       statusEl.style.display = 'none';
 
       const payload = {
-        business: document.getElementById('business').value,
-        email: document.getElementById('email').value,
+        business: document.getElementById('business').value.trim(),
+        email: document.getElementById('email').value.trim(),
         requestType: document.getElementById('requestType').value,
-        details: document.getElementById('details').value
+        details: document.getElementById('details').value.trim()
       };
 
       try {
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const data = await res.json();
+
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          console.error('Non-JSON response:', rawText);
+          throw new Error('Bad JSON response');
+        }
+
         if (data.status === 'ok') {
           statusEl.style.color = '#166534';
           statusEl.textContent = `Ticket ${data.ticketId} logged! Check your email for confirmation.`;
@@ -420,9 +431,10 @@
           statusEl.style.color = '#b45309';
           statusEl.textContent = `We can't help with this: ${data.message}`;
         } else {
-          throw new Error(data.message);
+          throw new Error(data.message || 'Unknown error');
         }
       } catch (err) {
+        console.error('Form submit error:', err);
         statusEl.style.color = '#b91c1c';
         statusEl.textContent = 'Something went wrong—email hello.weeklypost@gmail.com directly.';
       } finally {
