@@ -109,6 +109,11 @@
       background-color: #14532d;
     }
 
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .btn-secondary {
       display: inline-block;
       color: #166534;
@@ -347,11 +352,26 @@
       <p style="font-size:14.5px;color:#52525b;margin-bottom:18px;">
         Send us your business details and we'll log it under a ticket number (and reuse your existing ID if you've contacted us before).
       </p>
-      <form id="ticket-form" style="display:grid;gap:12px;">
+      <form
+        name="zsWebToCase_1695000000087975"
+        id="zsWebToCase_1695000000087975"
+        action="https://desk.zoho.uk/support/WebToCase"
+        method="POST"
+        enctype="multipart/form-data"
+        style="display:grid;gap:12px;"
+      >
+        <input type="hidden" name="xnQsjsdp" value="edbsn53be91fcb26884f5a733cca375014fdd" />
+        <input type="hidden" name="xmIwtLD" value="edbsn390048b9a1e558f5a138cf408b0400f36600f58b6c3da907192f4d645727d54d" />
+        <input type="hidden" name="xJdfEaS" value="" />
+        <input type="hidden" name="actionType" value="Q2FzZXM=" />
+        <input type="hidden" id="property(module)" value="Cases" />
+        <input type="hidden" name="returnURL" value="https://helloweeklypost-sudo.github.io/Hello-WeeklyPost/index.html" />
+        <input type="hidden" name="Subject" id="zoho-subject" value="" />
+
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
-          <input type="text" id="business" placeholder="Business name (e.g. Joe's Chippy)" required
+          <input type="text" id="business" name="Contact Name" maxlength="120" placeholder="Business name (e.g. Joe's Chippy)" required
             style="padding:10px 12px;border:1px solid #d4d4d8;border-radius:5px;font-size:14px;font-family:inherit;" />
-          <input type="email" id="email" placeholder="Your email address" required
+          <input type="email" id="email" name="Email" maxlength="120" placeholder="Your email address" required
             style="padding:10px 12px;border:1px solid #d4d4d8;border-radius:5px;font-size:14px;font-family:inherit;" />
         </div>
         <select id="requestType"
@@ -361,12 +381,11 @@
           <option value="Food Photography + Content">Local food photography + weekly posts</option>
           <option value="Custom Order">Custom quote / one-off posts</option>
         </select>
-        <textarea id="details" rows="3" placeholder="Tell us a bit about your menu, offers, or Instagram handle..."
+        <textarea id="details" name="Description" rows="3" placeholder="Tell us a bit about your menu, offers, or Instagram handle..."
           style="padding:10px 12px;border:1px solid #d4d4d8;border-radius:5px;font-size:14px;font-family:inherit;resize:vertical;"></textarea>
-        <button type="submit" id="submit-btn" class="btn-primary" style="border:none;cursor:pointer;width:fit-content;">
+        <button type="submit" id="zsSubmitButton_1695000000087975" class="btn-primary" style="border:none;cursor:pointer;width:fit-content;">
           Submit ticket
         </button>
-        <div id="form-status" style="font-size:13.5px;font-weight:600;color:#166534;display:none;"></div>
       </form>
 
       <div class="priority-box">
@@ -388,59 +407,15 @@
   </div>
 
   <script>
-    const form = document.getElementById('ticket-form');
-    const statusEl = document.getElementById('form-status');
-    const btn = document.getElementById('submit-btn');
+    const form = document.getElementById('zsWebToCase_1695000000087975');
+    const btn = document.getElementById('zsSubmitButton_1695000000087975');
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    form.addEventListener('submit', () => {
+      const business = document.getElementById('business').value.trim();
+      const requestType = document.getElementById('requestType').value;
+      document.getElementById('zoho-subject').value = `[WeeklyPost] ${requestType} - ${business}`;
       btn.disabled = true;
       btn.textContent = 'Submitting...';
-      statusEl.style.display = 'none';
-
-      const business = document.getElementById('business').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const requestType = document.getElementById('requestType').value;
-      const details = document.getElementById('details').value.trim();
-
-      const payload = {
-        access_key: '570b779b-8cca-4fb8-949c-9c0f80f742fb',
-        subject: `[WeeklyPost] ${requestType} - ${business}`,
-        from_name: business,
-        email: email,
-        replyto: email,
-        request_type: requestType,
-        message: details
-      };
-
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        const data = await res.json();
-
-        if (data.success) {
-          statusEl.style.color = '#166534';
-          statusEl.textContent = 'Submitted! We received your request and will reply shortly.';
-          form.reset();
-        } else {
-          throw new Error(data.message || 'Submission failed');
-        }
-      } catch (err) {
-        console.error('Form submit error:', err);
-        statusEl.style.color = '#b91c1c';
-        statusEl.textContent = 'Something went wrong—email hello.weeklypost@gmail.com directly.';
-      } finally {
-        statusEl.style.display = 'block';
-        btn.disabled = false;
-        btn.textContent = 'Submit ticket';
-      }
     });
   </script>
 </body>
